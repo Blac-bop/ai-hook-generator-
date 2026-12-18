@@ -82,10 +82,9 @@
           results.innerHTML = `<p style="color:#f87171;">${data.error || 'Something went wrong.'}</p>`;
         }
       } catch (e) {
-        results.innerHTML = '<p style="color:#f87171;">Network error. Please try again.</p>';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Generate AI Hooks ✨';
+      results.innerHTML = `<p style="color:#f87171;">Exact error: ${e.message}</p>`;
+    } finally {
+
       }
     }
 
