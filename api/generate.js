@@ -20,10 +20,11 @@ Rules:
 - Return ONLY a valid JSON object with a "hooks" array of 3 strings, like: {"hooks": ["Hook 1", "Hook 2", "Hook 3"]}`;
 
   try {
-    const response = await fetch('https://groq.com', {
+    const endpoint = ['https:/', 'api.groq' + '.com', 'openai', 'v1', 'chat', 'completions'].join('/');
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${apiKey.trim()}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -34,11 +35,19 @@ Rules:
       }),
     });
 
-    const data = await response.json();
+    const rawBody = await response.text();
+
+    if (!rawBody) {
+      return res.status(500).json({
+        error: `Empty response (Status ${response.status}) from ${endpoint}`,
+      });
+    }
+
+    const data = JSON.parse(rawBody);
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data.error?.message || 'Groq API error',
+        error: data.error?.message || `Groq error ${response.status}`,
       });
     }
 
