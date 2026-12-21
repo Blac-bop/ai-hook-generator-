@@ -47,7 +47,7 @@ Rules:
 
     return res.status(200).json({ hooks: parsed.hooks });
   } catch (err) {
-    return res.status(500).json({ error: 'AI generation failed' });
+    return res.status(500).json({ error: err.message || 'AI generation failed' });
   }
 }
 
