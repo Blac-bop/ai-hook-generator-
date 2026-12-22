@@ -1,99 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI X Hook Generator — App #7</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #fafafa; display: flex; justify-content: center; padding: 40px 16px; margin: 0; }
-    .container { max-width: 540px; width: 100%; }
-    .badge { display: inline-block; background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
-    h1 { font-size: 1.85rem; margin: 0 0 6px; }
-    p.sub { color: #a1a1aa; margin: 0 0 20px; }
-    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .preset { background: #18181b; color: #d4d4d8; border: 1px solid #27272a; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
-    input, select, button.main-btn { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #27272a; font-size: 1rem; box-sizing: border-box; margin-bottom: 12px; }
-    input, select { background: #18181b; color: #fafafa; }
-    button.main-btn { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #09090b; font-weight: 800; border: none; cursor: pointer; }
-    button.main-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .card { background: #18181b; border: 1px solid #27272a; border-radius: 14px; padding: 16px; margin-top: 14px; }
-    .hook-text { line-height: 1.5; margin-bottom: 12px; font-size: 1.02rem; }
-    .copy-btn { background: #27272a; color: #fafafa; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>AI X Hook Generator — App #7</title>
+ <style>
+   body { font-family: system-ui, -apple-system, sans-serif; background: #09090b; color: #fafafa; display: flex; justify-content: center; padding: 40px 16px; margin: 0; }
+   .container { max-width: 540px; width: 100%; }
+   .badge { display: inline-block; background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+   h1 { font-size: 1.85rem; margin: 0 0 6px; }
+   p.sub { color: #a1a1aa; margin: 0 0 20px; }
+   .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+   .preset { background: #18181b; color: #d4d4d8; border: 1px solid #27272a; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+   .preset:hover { border-color: #3f3f46; color: #fafafa; }
+   input, select, button.main-btn { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #27272a; font-size: 1rem; box-sizing: border-box; margin-bottom: 12px; }
+   input, select { background: #18181b; color: #fafafa; }
+   button.main-btn { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #09090b; font-weight: 800; border: none; cursor: pointer; }
+   button.main-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+   .card { background: #18181b; border: 1px solid #27272a; border-radius: 14px; padding: 16px; margin-top: 14px; }
+   .hook-text { line-height: 1.5; margin-bottom: 12px; font-size: 1.02rem; }
+   .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+   .char-count { font-size: 0.78rem; color: #71717a; font-weight: 500; }
+   .actions { display: flex; gap: 8px; }
+   .copy-btn, .post-btn { border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+   .copy-btn { background: #27272a; color: #fafafa; }
+   .copy-btn:hover { background: #3f3f46; }
+   .post-btn { background: #fafafa; color: #09090b; }
+   .post-btn:hover { background: #e4e4e7; }
+ </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">✨ Day 7 Finale • Powered by Gemini AI</div>
-    <h1>⚡ AI X Hook Generator</h1>
-    <p class="sub">Type any topic below and generate 3 custom, scroll-stopping hooks with real AI.</p>
+ <div class="container">
+   <div class="badge">✨ Day 7 Finale • Powered by Groq AI</div>
+   <h1>⚡ AI X Hook Generator</h1>
+   <p class="sub">Type any topic below and generate 3 custom, scroll-stopping hooks with real AI.</p>
 
-    <div class="presets">
-      <button class="preset" onclick="fillTopic('Building 7 apps in 7 days with zero coding experience')">7 apps in 7 days</button>
-      <button class="preset" onclick="fillTopic('Why consistency beats talent every time')">Consistency</button>
-      <button class="preset" onclick="fillTopic('Best free AI tools for solo builders')">AI tools</button>
-    </div>
+   <div class="presets">
+     <button class="preset" onclick="fillTopic('Building 7 apps in 7 days with zero coding experience')">7 apps in 7 days</button>
+     <button class="preset" onclick="fillTopic('Why consistency beats talent every time')">Consistency</button>
+     <button class="preset" onclick="fillTopic('Best free AI tools for solo builders')">AI tools</button>
+   </div>
 
-    <input id="topic" type="text" placeholder="Enter any topic..." />
+   <input id="topic" type="text" placeholder="Enter any topic..." />
 
-    <select id="vibe">
-      <option value="bold and contrarian">Vibe: Bold & Contrarian</option>
-      <option value="storytelling and relatable">Vibe: Storytelling & Relatable</option>
-      <option value="short, punchy, and actionable">Vibe: Short & Actionable</option>
-    </select>
+   <select id="vibe">
+     <option value="bold and contrarian">Vibe: Bold & Contrarian</option>
+     <option value="storytelling and relatable">Vibe: Storytelling & Relatable</option>
+     <option value="short, punchy, and actionable">Vibe: Short & Actionable</option>
+   </select>
 
-    <button id="genBtn" class="main-btn" onclick="generateHooks()">Generate AI Hooks ✨</button>
-    <div id="results"></div>
-  </div>
+   <button id="genBtn" class="main-btn" onclick="generateHooks()">Generate AI Hooks ✨</button>
+   <div id="results"></div>
+ </div>
 
-  <script>
-    function fillTopic(text) {
-      document.getElementById('topic').value = text;
-    }
+ <script>
+   function fillTopic(text) {
+     document.getElementById('topic').value = text;
+   }
 
-    async function generateHooks() {
-      const topic = document.getElementById('topic').value.trim();
-      const vibe = document.getElementById('vibe').value;
-      const btn = document.getElementById('genBtn');
-      const results = document.getElementById('results');
+   async function generateHooks() {
+     const topic = document.getElementById('topic').value.trim();
+     const vibe = document.getElementById('vibe').value;
+     const btn = document.getElementById('genBtn');
+     const results = document.getElementById('results');
 
-      if (!topic) return alert('Type a topic first!');
+     if (!topic) return alert('Type a topic first!');
 
-      btn.disabled = true;
-      btn.textContent = 'AI is writing your hooks...';
-      results.innerHTML = '';
+     btn.disabled = true;
+     btn.textContent = 'AI is writing your hooks...';
+     results.innerHTML = '';
 
-      try {
-        const res = await fetch('/api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, vibe })
-        });
-        const data = await res.json();
+     try {
+       const res = await fetch('/api/generate', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ topic, vibe })
+       });
+       const data = await res.json();
 
-        if (data.hooks) {
-          data.hooks.forEach((hook, i) => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `<div class="hook-text">${hook}</div><button class="copy-btn" onclick="copyText(this, ${i})">Copy Hook</button>`;
-            card.dataset.hook = hook;
-            results.appendChild(card);
-          });
-        } else {
-          results.innerHTML = `<p style="color:#f87171;">${data.error || 'Something went wrong.'}</p>`;
-        }
-      } catch (e) {
-      results.innerHTML = `<p style="color:#f87171;">Exact error: ${e.message}</p>`;
-    } finally {
+       if (data.hooks) {
+         data.hooks.forEach((hook, i) => {
+           const card = document.createElement('div');
+           card.className = 'card';
+           card.dataset.hook = hook;
 
-      }
-    }
+           const hookDiv = document.createElement('div');
+           hookDiv.className = 'hook-text';
+           hookDiv.textContent = hook;
 
-    function copyText(btn, idx) {
-      const text = document.querySelectorAll('.card')[idx].dataset.hook;
-      navigator.clipboard.writeText(text);
-      btn.textContent = 'Copied! ✓';
-      setTimeout(() => btn.textContent = 'Copy Hook', 1500);
-    }
-  </script>
+           const footer = document.createElement('div');
+           footer.className = 'card-footer';
+
+           const countSpan = document.createElement('span');
+           countSpan.className = 'char-count';
+           countSpan.textContent = `${hook.length} / 280 chars`;
+
+           const actionsDiv = document.createElement('div');
+           actionsDiv.className = 'actions';
+
+           const copyBtn = document.createElement('button');
+           copyBtn.className = 'copy-btn';
+           copyBtn.textContent = 'Copy Hook';
+           copyBtn.onclick = () => copyText(copyBtn, i);
+
+           const postLink = document.createElement('a');
+           postLink.className = 'post-btn';
+           postLink.textContent = 'Post on X ↗';
+           postLink.href = 'https://' + 'https://x.com' + encodeURIComponent(hook);
+           postLink.target = '_blank';
+           postLink.rel = 'noopener noreferrer';
+
+           actionsDiv.appendChild(copyBtn);
+           actionsDiv.appendChild(postLink);
+           footer.appendChild(countSpan);
+           footer.appendChild(actionsDiv);
+           card.appendChild(hookDiv);
+           card.appendChild(footer);
+           results.appendChild(card);
+         });
+       } else {
+         results.innerHTML = `<p style="color:#f87171;">${data.error || 'Something went wrong.'}</p>`;
+       }
+     } catch (e) {
+       results.innerHTML = '<p style="color:#f87171;">Network error. Please try again.</p>';
+     } finally {
+       btn.disabled = false;
+       btn.textContent = 'Generate AI Hooks ✨';
+     }
+   }
+
+   function copyText(btn, idx) {
+     const text = document.querySelectorAll('.card')[idx].dataset.hook;
+     navigator.clipboard.writeText(text);
+     btn.textContent = 'Copied! ✓';
+     setTimeout(() => btn.textContent = 'Copy Hook', 1500);
+   }
+ </script>
 </body>
 </html>
